@@ -635,7 +635,7 @@ def jsonld(page, body):
         'name': SHOP['name'],
         'alternateName': SHOP['full'],
         'url': BASE_URL + '/',
-        'image': BASE_URL + '/img/og.jpg',
+        'image': [BASE_URL + '/img/' + x for x in ('og.jpg', 'hero.jpg', 'in-main.jpg', 'ex-front.jpg')],   # 料理・店内・外観（2026-11-23）
         'logo': BASE_URL + '/img/logo.png',
         'telephone': '+81-565-85-7955',
         'address': {
@@ -652,6 +652,21 @@ def jsonld(page, body):
         'paymentAccepted': 'Cash, Credit Card, QRコード決済',
         'smokingAllowed': False,
         'sameAs': [SHOP['instagram']],
+        # ここから、検索のための足し（2026-11-23 ko-dai さんの「ホームページをもっと検索上位に」→「やって」）。
+        # 位置は、公式アプリの js/data.js の place と同じ（ホットペッパーの地図の位置）。お店が動いたら、両方直す
+        'description': meta('index')['desc'],
+        'geo': {'@type': 'GeoCoordinates', 'latitude': 35.034486, 'longitude': 137.085318},
+        'hasMap': VARS['MAP_LINK'],
+        'potentialAction': [
+            {'@type': 'ReserveAction',
+             'target': {'@type': 'EntryPoint', 'urlTemplate': url('reserve') + '#booking', 'inLanguage': 'ja',
+                        'actionPlatform': ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform']},
+             'result': {'@type': 'FoodEstablishmentReservation', 'name': '席のネット予約'}},
+            {'@type': 'OrderAction',
+             'target': {'@type': 'EntryPoint', 'urlTemplate': ORDER_URL, 'inLanguage': 'ja',
+                        'actionPlatform': ['http://schema.org/DesktopWebPlatform', 'http://schema.org/MobileWebPlatform']},
+             'deliveryMethod': ['http://purl.org/goodrelations/v1#DeliveryModePickUp']},
+        ],
         'openingHoursSpecification': [
             {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Wednesday', 'Thursday', 'Friday'], 'opens': '11:00', 'closes': '15:00'},
             {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Wednesday', 'Thursday', 'Friday'], 'opens': '17:00', 'closes': '22:30'},
