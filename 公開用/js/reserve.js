@@ -22,6 +22,8 @@
     bad_date: '日にちと時間を選んでください。',
     bad_people: '人数を選んでください。',
     need_name: 'お名前を入れてください。',
+    need_kana: 'セイ・メイを入れてください。',          // フリガナ（2026-11-25。公式アプリの予約と同じ言葉）
+    bad_kana: 'セイ・メイはカタカナで入れてください。',
     bad_tel: '電話番号を正しく入れてください（例：090-1234-5678）。',
     need_email: 'メールアドレスを入れてください（確定のお知らせをお送りします）。',
     bad_email: 'メールアドレスの形が違います。',
@@ -248,10 +250,16 @@
     showPlate();
   }
 
+  /** ひらがな・半角カナをカタカナにする（空白は入れない。公式アプリの toKatakana と同じ） */
+  function toKatakana(s) {
+    return String(s || '').normalize('NFKC').replace(/[\u3041-\u3096]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }).replace(/\s/g, '');
+  }
   function values() {
+    var sk = toKatakana($('r-sei-kana').value), mk = toKatakana($('r-mei-kana').value);
     return {
       people: state.people, date: state.date, time: state.time,
-      name: $('r-name').value.trim(), tel: $('r-tel').value.trim(), email: $('r-email').value.trim(),
+      name: $('r-name').value.trim(), seiKana: sk, meiKana: mk, kana: sk && mk ? sk + ' ' + mk : '',
+      tel: $('r-tel').value.trim(), email: $('r-email').value.trim(),
       note: $('r-note').value.trim(), website: $('r-website').value,
       dessert: dessertOn(), plateMsg: dessertOn() ? $('r-plate').value.trim() : ''
     };
@@ -260,6 +268,8 @@
     if (!v.people) return MSG.bad_people;
     if (!v.date || !v.time) return MSG.bad_date;
     if (!v.name) return MSG.need_name;
+    if (!v.seiKana || !v.meiKana) return MSG.need_kana;
+    if (!/^[\u30a1-\u30f6\u30fc]+$/.test(v.seiKana + v.meiKana)) return MSG.bad_kana;   // 受け口と同じ確かめ（カタカナと「ー」だけ）
     if (!/^0\d{9,10}$/.test(v.tel.replace(/[^\d]/g, ''))) return MSG.bad_tel;
     if (!v.email) return MSG.need_email;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return MSG.bad_email;
@@ -276,7 +286,7 @@
     $('r-summary').innerHTML =
       '<div><dt>日時</dt><dd>' + esc(A.jp(v.date)) + ' ' + esc(v.time) + '</dd></div>'
       + '<div><dt>人数</dt><dd>' + v.people + '名</dd></div>'
-      + '<div><dt>お名前</dt><dd>' + esc(v.name) + ' 様</dd></div>'
+      + '<div><dt>お名前</dt><dd>' + esc(v.name) + ' 様<br><small>' + esc(v.kana) + '</small></dd></div>'
       + '<div><dt>電話番号</dt><dd>' + esc(v.tel) + '</dd></div>'
       + '<div><dt>メール</dt><dd>' + esc(v.email) + '</dd></div>'
       + '<div><dt>デザートプレート</dt><dd>' + (v.dessert ? '注文する（税込1,100円）' + (v.plateMsg ? '<br>メッセージ：「' + esc(v.plateMsg) + '」' : '<br>メッセージ：なし') : '注文しない') + '</dd></div>'
@@ -292,6 +302,7 @@
 
   $('r-send').addEventListener('click', function () {
     var btn = $('r-send'), v = values();
+    delete v.seiKana; delete v.meiKana;   // 受け口へは name（お名前）と kana（セイ メイ）で送る
     btn.disabled = true; btn.textContent = '送っています…';
     $('r-cmsg').hidden = true;
     A.post(Object.assign({ action: 'reserve', rid: state.rid }, v)).then(function (r) {

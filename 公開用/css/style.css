@@ -892,6 +892,7 @@ address{font-style:normal}
 .chip.time span{min-width:0; width:100%; padding:6px 8px; white-space:nowrap; font-family:var(--en); font-size:18px; font-weight:600}
 .fgrid{display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; margin-bottom:14px}
 .fgrid .full{grid-column:1/-1}
+.fgrid > .f-name{order:-2} .fgrid > .f-tel{order:-1}   /* パソコン（2列）は、お名前｜電話 の下に セイ｜メイ（2026-11-25。ページの並びは お名前・セイ・メイ・電話） */
 .fgrid fieldset{border:0; margin:0; padding:0; min-width:0}
 .fgrid label,.fgrid .lbl{display:block; font-weight:700; margin-bottom:6px; font-size:15px; padding:0}
 .fgrid input[type=text],.fgrid input[type=tel],.fgrid input[type=email],.fgrid textarea{width:100%; font:inherit; font-size:16px; padding:12px 14px; border:1px solid #cdbfae; border-radius:var(--r); background:#fff; color:var(--text)}
@@ -955,6 +956,7 @@ address{font-style:normal}
 @media (max-width:640px){
   .rsv-step{padding:18px 14px 16px}
   .fgrid{grid-template-columns:1fr}
+  .fgrid > .f-name,.fgrid > .f-tel{order:0}   /* スマホ（1列）は、ページの並びのまま お名前 → セイ・メイ → 電話 → メール（キーボードの「次へ」と同じ順） */
   .cal-head,.cal{gap:4px}
   .cal-day > span:not(.sr),.cal-out{height:52px}
   .cal-move{padding:6px 10px; font-size:14px}

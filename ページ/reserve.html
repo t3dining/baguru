@@ -34,9 +34,12 @@
       <fieldset class="rsv-step">
         <legend>{{t:reserve-70}}</legend>
         <div class="fgrid">
-          <div><label for="q-name">{{t:reserve-71}}<span class="need">必須</span></label><input type="text" id="q-name" autocomplete="name" maxlength="40" placeholder="例：豊田 太郎"></div>
-          <div><label for="q-tel">{{t:reserve-72}}<span class="need">必須</span></label><input type="tel" id="q-tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="例：090-1234-5678"></div>
-          <div class="full"><label for="q-email">{{t:reserve-73}}<span class="need">必須</span></label><input type="email" id="q-email" autocomplete="email" inputmode="email" maxlength="120" placeholder="確定のメールをお送りします"></div>
+          <div class="f-name"><label for="q-name">{{t:reserve-71}}<span class="need">必須</span></label><input type="text" id="q-name" autocomplete="name" maxlength="40" placeholder="例：豊田 太郎"></div>
+          <!-- フリガナ（2026-11-25 予約ボードのセッション経由の ko-dai さんの指示。予約ボード・Order受付はカタカナでお名前を出す。受け口へは kana「セイ メイ」で送る。公式アプリの RSV_KANA と同じ形） -->
+          <div><label for="q-sei-kana">{{t:reserve-91}}<span class="need">必須</span></label><input type="text" id="q-sei-kana" autocomplete="off" maxlength="19" placeholder="例：トヨタ"></div>
+          <div><label for="q-mei-kana">{{t:reserve-92}}<span class="need">必須</span></label><input type="text" id="q-mei-kana" autocomplete="off" maxlength="19" placeholder="例：タロウ"></div>
+          <div class="f-tel"><label for="q-tel">{{t:reserve-72}}<span class="need">必須</span></label><input type="tel" id="q-tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="例：090-1234-5678"></div>
+          <div class="full f-mail"><label for="q-email">{{t:reserve-73}}<span class="need">必須</span></label><input type="email" id="q-email" autocomplete="email" inputmode="email" maxlength="120" placeholder="確定のメールをお送りします"></div>
         </div>
         <div class="hp" aria-hidden="true"><label for="q-website">ここには何も入れないでください</label><input type="text" id="q-website" tabindex="-1" autocomplete="off"></div>
       </fieldset>
@@ -100,9 +103,12 @@
       <fieldset class="rsv-step">
         <legend>{{t:reserve-15}}</legend>
         <div class="fgrid">
-          <div><label for="r-name">{{t:reserve-16}}<span class="need">必須</span></label><input type="text" id="r-name" autocomplete="name" maxlength="40" placeholder="例：豊田 太郎"></div>
-          <div><label for="r-tel">{{t:reserve-17}}<span class="need">必須</span></label><input type="tel" id="r-tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="例：090-1234-5678"></div>
-          <div class="full"><label for="r-email">{{t:reserve-18}}<span class="need">必須</span></label><input type="email" id="r-email" autocomplete="email" inputmode="email" maxlength="120" placeholder="確定のお知らせをお送りします"></div>
+          <div class="f-name"><label for="r-name">{{t:reserve-16}}<span class="need">必須</span></label><input type="text" id="r-name" autocomplete="name" maxlength="40" placeholder="例：豊田 太郎"></div>
+          <!-- フリガナ（2026-11-25 予約ボードのセッション経由の ko-dai さんの指示。予約ボード・Order受付はカタカナでお名前を出す。受け口へは kana「セイ メイ」で送る。公式アプリの RSV_KANA と同じ形） -->
+          <div><label for="r-sei-kana">{{t:reserve-93}}<span class="need">必須</span></label><input type="text" id="r-sei-kana" autocomplete="off" maxlength="19" placeholder="例：トヨタ"></div>
+          <div><label for="r-mei-kana">{{t:reserve-94}}<span class="need">必須</span></label><input type="text" id="r-mei-kana" autocomplete="off" maxlength="19" placeholder="例：タロウ"></div>
+          <div class="f-tel"><label for="r-tel">{{t:reserve-17}}<span class="need">必須</span></label><input type="tel" id="r-tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="例：090-1234-5678"></div>
+          <div class="full f-mail"><label for="r-email">{{t:reserve-18}}<span class="need">必須</span></label><input type="email" id="r-email" autocomplete="email" inputmode="email" maxlength="120" placeholder="確定のお知らせをお送りします"></div>
         </div>
         <div class="fgrid">
           <fieldset class="full dessert" id="r-dessert-box"><legend class="lbl">{{t:reserve-19}}<span class="opt">{{t:reserve-20}}</span></legend>

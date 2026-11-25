@@ -67,10 +67,11 @@
     full: '今、席が埋まりました。人数を選び直すか、お電話でどうぞ。',
     bad_people: '人数を選んでください。',
     need_name: 'お名前を入れてください。',
+    need_kana: 'セイ・メイを入れてください。',          // フリガナ（2026-11-25。公式アプリの予約と同じ言葉）
     bad_tel: '電話番号を正しく入れてください（例：090-1234-5678）。',
     need_email: 'メールアドレスを入れてください（確定のメールをお送りします）。',   // 2026-11-08 から必須（ko-dai さんの指示「予約も注文も必ずメールが送られるように」）
     bad_email: 'メールアドレスの形が違います。',
-    bad_kana: 'フリガナはカタカナで入れてください。',
+    bad_kana: 'セイ・メイはカタカナで入れてください。',
     need_ok: '「15分以内にお店に行けます」に印を付けてください。',
     too_many_bookings: '同じ電話番号でのご予約が多いため、受け付けられませんでした。お電話でどうぞ。',
     busy: '同じ電話番号で、まだお越しになっていない予約があるか、ただいま混み合っています。お電話でどうぞ。',
@@ -196,18 +197,26 @@
   $('q-people').addEventListener('change', function (e) {
     if (e.target && e.target.name === 'q-people') { state.people = Number(e.target.value) || 0; state.rid = ''; }
   });
-  ['q-name', 'q-tel', 'q-email'].forEach(function (id) { $(id).addEventListener('input', function () { state.rid = ''; }); });
+  ['q-name', 'q-sei-kana', 'q-mei-kana', 'q-tel', 'q-email'].forEach(function (id) { $(id).addEventListener('input', function () { state.rid = ''; }); });
 
   /* ---------- 送る ---------- */
+  /** ひらがな・半角カナをカタカナにする（空白は入れない。公式アプリの toKatakana と同じ） */
+  function toKatakana(s) {
+    return String(s || '').normalize('NFKC').replace(/[\u3041-\u3096]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }).replace(/\s/g, '');
+  }
   function values() {
+    var sk = toKatakana($('q-sei-kana').value), mk = toKatakana($('q-mei-kana').value);
     return {
-      people: state.people, name: $('q-name').value.trim(), tel: $('q-tel').value.trim(),
+      people: state.people, name: $('q-name').value.trim(), seiKana: sk, meiKana: mk, kana: sk && mk ? sk + ' ' + mk : '',
+      tel: $('q-tel').value.trim(),
       email: $('q-email').value.trim(), website: $('q-website').value
     };
   }
   function check(v) {
     if (!v.people) return MSG.bad_people;
     if (!v.name) return MSG.need_name;
+    if (!v.seiKana || !v.meiKana) return MSG.need_kana;
+    if (!/^[\u30a1-\u30f6\u30fc]+$/.test(v.seiKana + v.meiKana)) return MSG.bad_kana;   // 受け口と同じ確かめ（カタカナと「ー」だけ）
     if (!/^0\d{9,10}$/.test(v.tel.replace(/[^\d]/g, ''))) return MSG.bad_tel;
     if (!v.email) return MSG.need_email;
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return MSG.bad_email;
@@ -225,7 +234,7 @@
     var btn = $('q-send');
     state.sending = true;
     btn.disabled = true; btn.textContent = '押さえています…';
-    var body = withAuth({ action: 'quickReserve', rid: state.rid, people: v.people, name: v.name, tel: v.tel, website: v.website });
+    var body = withAuth({ action: 'quickReserve', rid: state.rid, people: v.people, name: v.name, kana: v.kana, tel: v.tel, website: v.website });
     body.email = v.email;
     A.post(body).then(function (r) {
       state.done = true;
