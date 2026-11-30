@@ -12,6 +12,18 @@
       <a class="btn btn-ember" href="#booking"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>ネットで予約する</a>
       <a class="btn btn-outline" href="{{TEL_LINK}}"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>電話で予約する</a>
     </div>
+    <!-- 公式アプリのチャット（2026-11-30 ko-dai さんの指示「テイクアウトや席の予約のページにもチャット案内を追加してください」。お問い合わせのページと同じ形） -->
+    <div class="chat-card">
+      <span class="chat-ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>
+      <div class="chat-txt">
+        <p class="chat-ttl">{{t:reserve-95}}</p>
+        <p class="chat-sub">{{t:reserve-96}}</p>
+      </div>
+      <div class="chat-btns">
+        <a class="btn btn-ember" href="{{CHAT_URL}}"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>チャットで問い合わせる</a>
+        <a class="btn btn-outline" href="app.html">アプリの入れ方</a>
+      </div>
+    </div>
   </div>
 </section>
 

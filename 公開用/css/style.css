@@ -483,6 +483,7 @@ address{font-style:normal}
 .chat-sub{margin:4px 0 0; font-size:13.5px; color:var(--muted); line-height:1.7}
 .chat-btns{grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
 .chat-btns .btn{flex:1 1 220px}
+.chat-card.is-mid{max-width:760px; margin-left:auto; margin-right:auto}   /* 広い枠の中では、まん中に（テイクアウトのページ） */
 @media (max-width:640px){ .chat-card{padding:16px 14px} .chat-ic{width:46px; height:46px} .chat-ic .i{width:24px; height:24px} .chat-ttl{font-size:16px} }
 .ft h2{font-size:13px; font-family:var(--en); letter-spacing:.2em; color:var(--brass); font-weight:600; margin-bottom:10px}
 .ft-hours dl{margin:0}
