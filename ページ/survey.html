@@ -1,0 +1,106 @@
+<!-- アンケート（2026-11-30 ko-dai さんの指示「お客さんのリアルな声を聞ける口コミやアンケートのページを作成したい」）。
+     ko-dai さんが選んだこと：答えはお店だけが見る（ここには載せない）・匿名でOK・お礼はなし・シートにためて毎回お店にメール。
+     送り先は受け口（コード.gs の survey）。送るのは js/survey.js。
+     ★Google の口コミへのリンクは、満足度にかかわらず、送ったあと全員に同じように出す（よい答えの人だけに出すのは Google の決まりで禁止） -->
+<section class="sec sec-brick" id="survey">
+  <div class="wrap narrow">
+    <div class="sh">
+      <p class="sh-en">SURVEY</p>
+      <h2 class="sh-jp">{{t:survey-1}}</h2>
+      <p class="sh-lead">{{t:survey-2}}</p>
+    </div>
+    <form class="form survey" id="sv-form" novalidate onsubmit="return false">
+      <fieldset><legend>{{t:survey-3}}<span class="need">必須</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="use" value="店内で食事"><span>{{t:survey-4}}</span></label>
+          <label class="chip"><input type="radio" name="use" value="テイクアウト"><span>{{t:survey-5}}</span></label>
+          <label class="chip"><input type="radio" name="use" value="配達"><span>{{t:survey-6}}</span></label>
+        </div>
+      </fieldset>
+      <div><label for="sv-visit">{{t:survey-7}}<span class="opt">任意</span></label><input type="date" id="sv-visit" name="visit"></div>
+      <fieldset><legend>{{t:survey-8}}<span class="need">必須</span></legend>
+        <div class="chips sv-overall">
+          <label class="chip"><input type="radio" name="overall" value="5"><span>{{t:survey-9}}</span></label>
+          <label class="chip"><input type="radio" name="overall" value="4"><span>{{t:survey-10}}</span></label>
+          <label class="chip"><input type="radio" name="overall" value="3"><span>{{t:survey-11}}</span></label>
+          <label class="chip"><input type="radio" name="overall" value="2"><span>{{t:survey-12}}</span></label>
+          <label class="chip"><input type="radio" name="overall" value="1"><span>{{t:survey-13}}</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="sv-items"><legend>{{t:survey-14}}<span class="opt">任意</span></legend>
+        <p class="hint sv-scale">{{t:survey-15}}</p>
+        <div class="sv-row" data-item="taste"><span class="sv-q">{{t:survey-16}}</span><div class="sv-five"></div></div>
+        <div class="sv-row" data-item="volume"><span class="sv-q">{{t:survey-17}}</span><div class="sv-five"></div></div>
+        <div class="sv-row" data-item="service"><span class="sv-q">{{t:survey-18}}</span><div class="sv-five"></div></div>
+        <div class="sv-row" data-item="atmosphere"><span class="sv-q">{{t:survey-19}}</span><div class="sv-five"></div></div>
+        <div class="sv-row" data-item="speed"><span class="sv-q">{{t:survey-20}}</span><div class="sv-five"></div></div>
+        <div class="sv-row" data-item="price"><span class="sv-q">{{t:survey-21}}</span><div class="sv-five"></div></div>
+      </fieldset>
+      <fieldset><legend>{{t:survey-22}}<span class="opt">{{t:survey-23}}</span></legend>
+        <div class="chips sv-menus">
+          <label class="chip"><input type="checkbox" name="menus" value="超粗びきハンバーグ"><span>{{t:survey-24}}</span></label>
+          <label class="chip"><input type="checkbox" name="menus" value="鉄板炭焼ハンバーグ"><span>{{t:survey-25}}</span></label>
+          <label class="chip"><input type="checkbox" name="menus" value="デミソースハンバーグ"><span>{{t:survey-26}}</span></label>
+          <label class="chip"><input type="checkbox" name="menus" value="チーズかけハンバーグ"><span>{{t:survey-27}}</span></label>
+          <label class="chip"><input type="checkbox" name="menus" value="平日ランチ"><span>{{t:survey-28}}</span></label>
+          <label class="chip"><input type="checkbox" name="menus" value="唐揚げ"><span>{{t:survey-29}}</span></label>
+          <label class="chip"><input type="checkbox" name="menus" value="サイドメニュー"><span>{{t:survey-30}}</span></label>
+          <label class="chip"><input type="checkbox" name="menus" value="デザート"><span>{{t:survey-31}}</span></label>
+          <label class="chip"><input type="checkbox" name="menus" value="テイクアウトのBOX・定食"><span>{{t:survey-32}}</span></label>
+          <label class="chip"><input type="checkbox" name="menus" value="ドリンク"><span>{{t:survey-33}}</span></label>
+          <label class="chip"><input type="checkbox" name="menus" value="その他"><span>{{t:survey-34}}</span></label>
+        </div>
+      </fieldset>
+      <div><label for="sv-good">{{t:survey-35}}<span class="opt">任意</span></label><textarea id="sv-good" name="good" maxlength="1000" placeholder="おいしかったメニュー、うれしかったことなど"></textarea></div>
+      <div><label for="sv-bad">{{t:survey-36}}<span class="opt">任意</span></label><textarea id="sv-bad" name="bad" maxlength="1000" placeholder="待ち時間、味、量、お店のことなど、なんでもどうぞ"></textarea></div>
+      <fieldset><legend>{{t:survey-37}}<span class="opt">任意</span></legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="again" value="ぜひ来たい"><span>{{t:survey-38}}</span></label>
+          <label class="chip"><input type="radio" name="again" value="たぶん来る"><span>{{t:survey-39}}</span></label>
+          <label class="chip"><input type="radio" name="again" value="わからない"><span>{{t:survey-40}}</span></label>
+          <label class="chip"><input type="radio" name="again" value="あまり来ない"><span>{{t:survey-41}}</span></label>
+        </div>
+      </fieldset>
+      <div class="sv-two">
+        <div><label for="sv-found">{{t:survey-42}}<span class="opt">任意</span></label>
+          <select id="sv-found" name="found">
+            <option value="">選ばない</option>
+            <option>Google検索</option>
+            <option>Googleマップ</option>
+            <option>Instagram</option>
+            <option>食べログ・ホットペッパーなど</option>
+            <option>通りがかり</option>
+            <option>知り合いから</option>
+            <option>その他</option>
+          </select></div>
+        <div><label for="sv-age">{{t:survey-43}}<span class="opt">任意</span></label>
+          <select id="sv-age" name="age">
+            <option value="">選ばない</option>
+            <option>10代</option>
+            <option>20代</option>
+            <option>30代</option>
+            <option>40代</option>
+            <option>50代</option>
+            <option>60代以上</option>
+          </select></div>
+      </div>
+      <div class="sv-two">
+        <div><label for="sv-name">{{t:survey-44}}<span class="opt">任意</span></label><input type="text" id="sv-name" name="name" autocomplete="name" maxlength="40" placeholder="入れなくてもかまいません"></div>
+        <div><label for="sv-email">{{t:survey-45}}<span class="opt">任意</span></label><input type="email" id="sv-email" name="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="お返事がほしい方だけ"></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="sv-website">ここには何も入れないでください</label><input type="text" id="sv-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="consent">{{t:survey-46}}<a href="privacy.html">{{t:survey-47}}</a>{{t:survey-48}}</p>
+      <button class="btn btn-ember btn-wide" type="submit">この内容で送る</button>
+      <p class="form-msg" role="alert" hidden></p>
+    </form>
+    <div class="form-done" id="sv-done" hidden>
+      <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+      <h3>{{t:survey-49}}</h3>
+      <p>{{t:survey-50}}</p>
+      <div class="sv-google">
+        <p>{{t:survey-51}}</p>
+        <a class="btn btn-outline" href="{{REVIEW_URL}}" target="_blank" rel="noopener">Googleの口コミを書く</a>
+      </div>
+    </div>
+  </div>
+</section>

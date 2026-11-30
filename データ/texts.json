@@ -2504,6 +2504,21 @@
        "key": "contact-15",
        "tag": "p",
        "text": "）でお知らせください。"
+      },
+      {
+       "key": "contact-33",
+       "tag": "p",
+       "text": "ご来店のご感想・ご意見は、"
+      },
+      {
+       "key": "contact-34",
+       "tag": "a",
+       "text": "アンケート"
+      },
+      {
+       "key": "contact-35",
+       "tag": "p",
+       "text": "（お名前を入れずに答えられます）からもどうぞ。"
       }
      ]
     },
@@ -2773,6 +2788,16 @@
        "text": "お名前、電話番号、メールアドレス、希望の仕事、働きたい曜日・時間帯、ひとこと"
       },
       {
+       "key": "privacy-35",
+       "tag": "dt",
+       "text": "アンケート"
+      },
+      {
+       "key": "privacy-36",
+       "tag": "dd",
+       "text": "ご利用の方法と日、満足度、召し上がったもの、ご感想、また来たいか、当店を知ったきっかけ、年代、お名前とメールアドレス（入れていただいたとき）"
+      },
+      {
        "key": "privacy-9",
        "tag": "p",
        "text": "お電話でご予約いただいたときも、お名前・電話番号・ご予約の内容をお預かりし、同じように扱います。"
@@ -2806,6 +2831,11 @@
        "key": "privacy-14",
        "tag": "li",
        "text": "採用の選考と、そのご連絡"
+      },
+      {
+       "key": "privacy-37",
+       "tag": "li",
+       "text": "アンケートのご意見を、メニューやサービスをよくするための参考にすること（ホームページなどには載せません）"
       },
       {
        "key": "privacy-15",
@@ -2935,7 +2965,7 @@
       {
        "key": "privacy-34",
        "tag": "p",
-       "text": "2026年10月29日 制定\n2026年11月25日 改定（ネット予約でお預かりする情報に、フリガナを足しました）"
+       "text": "2026年10月29日 制定\n2026年11月25日 改定（ネット予約でお預かりする情報に、フリガナを足しました）\n2026年11月30日 改定（アンケートでお預かりする情報を足しました）"
       }
      ]
     }
@@ -3242,6 +3272,297 @@
        "key": "app-50",
        "tag": "p",
        "text": "ホーム画面の牛のアイコンを長く押して、「削除」を選んでください。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "survey",
+   "name": "survey",
+   "parts": [
+    {
+     "name": "ページの題と、一番上",
+     "texts": [
+      {
+       "key": "survey-title",
+       "tag": "title",
+       "text": "アンケート｜炭焼ハンバーグ バグる（豊田市）"
+      },
+      {
+       "key": "survey-desc",
+       "tag": "desc",
+       "text": "炭焼ハンバーグ バグるのアンケート。ご来店・テイクアウトのご感想やご意見をお聞かせください。お名前を入れずに答えられます。"
+      },
+      {
+       "key": "survey-h1",
+       "tag": "hero",
+       "text": "アンケート"
+      },
+      {
+       "key": "survey-sub",
+       "tag": "herosub",
+       "text": "お客さまの声を、お店づくりに"
+      }
+     ]
+    },
+    {
+     "name": "アンケートにご協力ください",
+     "texts": [
+      {
+       "key": "survey-1",
+       "tag": "h2",
+       "text": "アンケートにご協力ください"
+      },
+      {
+       "key": "survey-2",
+       "tag": "p",
+       "text": "いただいたご意見は、スタッフ全員で読み、メニューやサービスをよくするために使わせていただきます。お名前を入れずに答えられます（2〜3分ほど）。"
+      },
+      {
+       "key": "survey-3",
+       "tag": "legend",
+       "text": "ご利用の方法"
+      },
+      {
+       "key": "survey-4",
+       "tag": "span",
+       "text": "店内で食事"
+      },
+      {
+       "key": "survey-5",
+       "tag": "span",
+       "text": "テイクアウト"
+      },
+      {
+       "key": "survey-6",
+       "tag": "span",
+       "text": "配達"
+      },
+      {
+       "key": "survey-7",
+       "tag": "label",
+       "text": "ご利用の日"
+      },
+      {
+       "key": "survey-8",
+       "tag": "legend",
+       "text": "全体の満足度"
+      },
+      {
+       "key": "survey-9",
+       "tag": "span",
+       "text": "**5**とても満足"
+      },
+      {
+       "key": "survey-10",
+       "tag": "span",
+       "text": "**4**満足"
+      },
+      {
+       "key": "survey-11",
+       "tag": "span",
+       "text": "**3**ふつう"
+      },
+      {
+       "key": "survey-12",
+       "tag": "span",
+       "text": "**2**やや不満"
+      },
+      {
+       "key": "survey-13",
+       "tag": "span",
+       "text": "**1**不満"
+      },
+      {
+       "key": "survey-14",
+       "tag": "legend",
+       "text": "項目ごとの満足度"
+      },
+      {
+       "key": "survey-15",
+       "tag": "p",
+       "text": "5 とても満足 ／ 4 満足 ／ 3 ふつう ／ 2 やや不満 ／ 1 不満"
+      },
+      {
+       "key": "survey-16",
+       "tag": "span",
+       "text": "料理の味"
+      },
+      {
+       "key": "survey-17",
+       "tag": "span",
+       "text": "量"
+      },
+      {
+       "key": "survey-18",
+       "tag": "span",
+       "text": "スタッフの接客"
+      },
+      {
+       "key": "survey-19",
+       "tag": "span",
+       "text": "お店の雰囲気・清潔さ"
+      },
+      {
+       "key": "survey-20",
+       "tag": "span",
+       "text": "料理が出てくる早さ"
+      },
+      {
+       "key": "survey-21",
+       "tag": "span",
+       "text": "値段"
+      },
+      {
+       "key": "survey-22",
+       "tag": "legend",
+       "text": "召し上がったもの"
+      },
+      {
+       "key": "survey-23",
+       "tag": "span",
+       "text": "任意・いくつでも"
+      },
+      {
+       "key": "survey-24",
+       "tag": "span",
+       "text": "超粗びきハンバーグ"
+      },
+      {
+       "key": "survey-25",
+       "tag": "span",
+       "text": "鉄板炭焼ハンバーグ"
+      },
+      {
+       "key": "survey-26",
+       "tag": "span",
+       "text": "デミソースハンバーグ"
+      },
+      {
+       "key": "survey-27",
+       "tag": "span",
+       "text": "チーズかけハンバーグ"
+      },
+      {
+       "key": "survey-28",
+       "tag": "span",
+       "text": "平日ランチ"
+      },
+      {
+       "key": "survey-29",
+       "tag": "span",
+       "text": "唐揚げ"
+      },
+      {
+       "key": "survey-30",
+       "tag": "span",
+       "text": "サイドメニュー"
+      },
+      {
+       "key": "survey-31",
+       "tag": "span",
+       "text": "デザート"
+      },
+      {
+       "key": "survey-32",
+       "tag": "span",
+       "text": "テイクアウトのBOX・定食"
+      },
+      {
+       "key": "survey-33",
+       "tag": "span",
+       "text": "ドリンク"
+      },
+      {
+       "key": "survey-34",
+       "tag": "span",
+       "text": "その他"
+      },
+      {
+       "key": "survey-35",
+       "tag": "label",
+       "text": "よかったところ"
+      },
+      {
+       "key": "survey-36",
+       "tag": "label",
+       "text": "気になったところ・こうしてほしいこと"
+      },
+      {
+       "key": "survey-37",
+       "tag": "legend",
+       "text": "また来たいと思いますか"
+      },
+      {
+       "key": "survey-38",
+       "tag": "span",
+       "text": "ぜひ来たい"
+      },
+      {
+       "key": "survey-39",
+       "tag": "span",
+       "text": "たぶん来る"
+      },
+      {
+       "key": "survey-40",
+       "tag": "span",
+       "text": "わからない"
+      },
+      {
+       "key": "survey-41",
+       "tag": "span",
+       "text": "あまり来ない"
+      },
+      {
+       "key": "survey-42",
+       "tag": "label",
+       "text": "バグるを何で知りましたか"
+      },
+      {
+       "key": "survey-43",
+       "tag": "label",
+       "text": "年代"
+      },
+      {
+       "key": "survey-44",
+       "tag": "label",
+       "text": "お名前"
+      },
+      {
+       "key": "survey-45",
+       "tag": "label",
+       "text": "メールアドレス"
+      },
+      {
+       "key": "survey-46",
+       "tag": "p",
+       "text": "お答えは、お店をよくするための参考にだけ使います（"
+      },
+      {
+       "key": "survey-47",
+       "tag": "a",
+       "text": "個人情報の扱い"
+      },
+      {
+       "key": "survey-48",
+       "tag": "p",
+       "text": "）。ホームページなどには載せません。"
+      },
+      {
+       "key": "survey-49",
+       "tag": "h3",
+       "text": "ご協力ありがとうございました"
+      },
+      {
+       "key": "survey-50",
+       "tag": "p",
+       "text": "いただいたご意見は、スタッフ全員で読ませていただきます。またのご来店をお待ちしております。"
+      },
+      {
+       "key": "survey-51",
+       "tag": "p",
+       "text": "よろしければ、Googleの口コミにもご感想をお寄せください。"
       }
      ]
     }

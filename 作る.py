@@ -96,6 +96,7 @@ VARS = {
     'MAP_EMBED': 'https://www.google.com/maps?q=%s&output=embed&hl=ja' % _q,
     'MAP_LINK': 'https://www.google.com/maps/search/?api=1&query=%s' % _q,
     'INSTAGRAM': SHOP['instagram'],
+    'REVIEW_URL': 'https://g.page/r/CWdJxCykqF2MEBM/review',   # Google の口コミを書く画面（ビジネスプロフィールの「クチコミを依頼」のリンク。2026-11-23）
     'LIMITED_DAYS': '・'.join('%d/%d（%s）' % (int(d[5:7]), int(d[8:]), '月火水木金土日'[__import__('datetime').date.fromisoformat(d).weekday()]) for d in LIMITED_DAYS),
     'LIMITED_UNTIL': max(LIMITED_DAYS),
 }
@@ -139,6 +140,7 @@ PAGES = {
     'privacy': dict(en='PRIVACY', img='ph-contact.jpg'),
     'app': dict(en='APP', img='ph-app.jpg'),
     'faq': dict(en='FAQ', img='ph-contact.jpg'),   # 2026-11-06。問いと答えは各ページのもの（faq_all）
+    'survey': dict(en='SURVEY', img='ph-menu.jpg'),   # 2026-11-30 アンケート。上のメニューには出さない（下の欄・お問い合わせ・お店のQRから）。題などは texts.json
 }
 
 # 写真：(作る名前, もとの写真, 幅, 高さ, 切り抜く枠 or None)
@@ -768,7 +770,7 @@ def page_hero(page):
 
 
 def footer():
-    links = ''.join('<li><a href="%s.html">%s</a></li>' % (k, ja) for k, ja, _ in NAV + [('app', '公式アプリ', 'APP')])
+    links = ''.join('<li><a href="%s.html">%s</a></li>' % (k, ja) for k, ja, _ in NAV + [('app', '公式アプリ', 'APP'), ('survey', 'アンケート', 'SURVEY')])   # アンケートは下の欄だけ（2026-11-30）
     group = ''.join('<li><a href="%s" target="_blank" rel="noopener"><span class="ft-group-logo"><img src="img/group-%s" alt=""></span>%s</a></li>' % (url, logo, ja)
                     for ja, url, logo in GROUP_SHOPS)
     year = datetime.date.today().year
@@ -917,7 +919,8 @@ PAGE_JS = {'app': ['js/app-guide.js'],
            'reserve': ['js/api.js', 'js/reserve.js'] + (['js/quick.js'] if QUICK_ON else []),      # js/config.js と js/main.js は、どのページにも入る。quick.js は即予約
            'contact': ['js/api.js', 'js/contact.js'],
            'takeout': ['js/api.js', 'js/soldout.js'],      # 品切れ（受け口の appContent）を出す（2026-11-08）
-           'recruit': ['js/api.js', 'js/contact.js']}
+           'recruit': ['js/api.js', 'js/contact.js'],
+           'survey': ['js/api.js', 'js/survey.js']}      # アンケート（2026-11-30。受け口の survey）
 
 
 def write_config():
@@ -1121,7 +1124,7 @@ def main():
     write_kanri()
     shutil.copy2(BUDOUX, OUT / 'js' / 'budoux-ja.json')    # 管理画面の「ページで直す」で、直した文の改行のところを作るのに使う（js/edit.js）
     # 版の印は、CSS と JavaScript の中身から作る。中身が変わればブラウザが読み直す
-    parts = ['css/style.css', 'js/main.js', 'js/config.js', 'js/api.js', 'js/reserve.js', 'js/quick.js', 'js/contact.js', 'js/edit.js', 'js/app-guide.js', 'js/soldout.js']
+    parts = ['css/style.css', 'js/main.js', 'js/config.js', 'js/api.js', 'js/reserve.js', 'js/quick.js', 'js/contact.js', 'js/edit.js', 'js/app-guide.js', 'js/soldout.js', 'js/survey.js']
     ver = hashlib.sha1(b''.join((OUT / p).read_bytes() for p in parts if (OUT / p).exists())).hexdigest()[:8]
     for page in PAGES:
         if not (SRC / (page + '.html')).exists():
