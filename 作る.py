@@ -717,6 +717,7 @@ SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M8.5 10.5H6.5a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-8.5a1 1 0 0 0-1-1h-2"/></symbol>
 <symbol id="i-addbox" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
 <symbol id="i-kebab" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="18.5" r="1.4" fill="currentColor"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></symbol>
 <symbol id="i-nosmoke" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
 </svg>'''
 
@@ -743,6 +744,7 @@ def header(page):
       <div class="gnav-extra">
         <a class="btn btn-ember btn-wide" href="{{TEL_LINK}}">%s電話する {{TEL}}</a>
         <a class="gnav-app" href="app.html"><img src="img/app-icon.png" width="40" height="40" alt=""><span><b>公式アプリ</b><small>注文・予約・スタンプカード</small></span></a>
+        <a class="gnav-app gnav-voice" href="survey.html"><span class="gnav-voice-ic">%s</span><span><b>アンケート</b><small>ご感想をお聞かせください（2〜3分）</small></span></a>
         <p class="gnav-hours">本日の営業：<span data-today>平日 11:00–15:00 / 17:00–22:30</span></p>
         <p class="gnav-hours">定休日：<span data-days="dows">火曜日</span><span data-days="note">（祝日・GW・お盆・年末年始は営業）</span></p>
       </div>
@@ -750,7 +752,7 @@ def header(page):
     <a class="hd-tel" href="{{TEL_LINK}}" aria-label="電話する {{TEL}}">%s<span class="hd-tel-n">{{TEL}}</span><span class="hd-tel-l">電話</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="gnav" aria-label="メニューを開く"><span class="bars"></span><span class="nav-toggle-l">MENU</span></button>
   </div>
-</header>''' % ('\n        '.join(items), icon('phone'), icon('phone'))
+</header>''' % ('\n        '.join(items), icon('phone'), icon('chat'), icon('phone'))   # chat：スマホのメニューのアンケート（2026-11-30）
 
 
 def page_hero(page):
