@@ -11,6 +11,19 @@
       <a class="btn btn-ember" href="{{TEL_LINK}}"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>電話する<span class="nw">{{TEL}}</span></a>
       <a class="btn btn-outline" href="reserve.html#booking"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>ネット予約</a>
     </div>
+    <!-- 公式アプリのチャット（2026-11-30 予約ボードのセッション経由の ko-dai さんの指示「チャットで問い合わせができるということをもう少し目立つように」→「ホームページにも」）。
+         会員だけが使える。フォームは会員でない人のために残す -->
+    <div class="chat-card">
+      <span class="chat-ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span>
+      <div class="chat-txt">
+        <p class="chat-ttl">{{t:contact-36}}</p>
+        <p class="chat-sub">{{t:contact-37}}</p>
+      </div>
+      <div class="chat-btns">
+        <a class="btn btn-ember" href="{{CHAT_URL}}"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>チャットで問い合わせる</a>
+        <a class="btn btn-outline" href="app.html">アプリの入れ方</a>
+      </div>
+    </div>
   </div>
 </section>
 

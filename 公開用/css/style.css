@@ -471,6 +471,19 @@ address{font-style:normal}
 .ft address{color:var(--muted-d); line-height:1.8}
 .ft-tel{margin:10px 0 0}
 .ft-tel a{display:inline-flex; align-items:center; gap:8px; font-family:var(--en); font-size:22px; letter-spacing:.04em; text-decoration:none}
+/* 公式アプリのチャット（2026-11-30。下の欄・お問い合わせ・アクセス・トップのお店の情報） */
+.ft-chat{margin:6px 0 0; font-size:13.5px}
+.ft-chat a{display:inline-flex; align-items:center; gap:6px; color:var(--flame); text-underline-offset:3px}
+.ft-chat .i{width:18px; height:18px}
+.chat-note a{color:var(--ember); font-weight:700}
+.chat-card{display:grid; grid-template-columns:auto 1fr; gap:6px 16px; align-items:center; margin:26px 0 0; padding:18px 20px; background:#fff; border:2px solid var(--ember); border-radius:10px; box-shadow:0 4px 0 rgba(199,54,29,.12)}
+.chat-ic{width:56px; height:56px; border-radius:50%; background:var(--ember); color:#fff; display:grid; place-items:center; grid-row:1 / 2}
+.chat-ic .i{width:30px; height:30px}
+.chat-ttl{margin:0; font-weight:900; font-size:17px; line-height:1.5}
+.chat-sub{margin:4px 0 0; font-size:13.5px; color:var(--muted); line-height:1.7}
+.chat-btns{grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+.chat-btns .btn{flex:1 1 220px}
+@media (max-width:640px){ .chat-card{padding:16px 14px} .chat-ic{width:46px; height:46px} .chat-ic .i{width:24px; height:24px} .chat-ttl{font-size:16px} }
 .ft h2{font-size:13px; font-family:var(--en); letter-spacing:.2em; color:var(--brass); font-weight:600; margin-bottom:10px}
 .ft-hours dl{margin:0}
 .ft-hours div{padding:8px 0; border-bottom:1px solid var(--line-d)}

@@ -96,6 +96,7 @@ VARS = {
     'MAP_EMBED': 'https://www.google.com/maps?q=%s&output=embed&hl=ja' % _q,
     'MAP_LINK': 'https://www.google.com/maps/search/?api=1&query=%s' % _q,
     'INSTAGRAM': SHOP['instagram'],
+    'CHAT_URL': 'https://t3dining.github.io/baguru-app/?openExternalBrowser=1#chat',   # 公式アプリのお店とのチャット（会員だけ。2026-11-30 に公開。#chat の画面）
     'REVIEW_URL': 'https://g.page/r/CWdJxCykqF2MEBM/review',   # Google の口コミを書く画面（ビジネスプロフィールの「クチコミを依頼」のリンク。2026-11-23）
     'LIMITED_DAYS': '・'.join('%d/%d（%s）' % (int(d[5:7]), int(d[8:]), '月火水木金土日'[__import__('datetime').date.fromisoformat(d).weekday()]) for d in LIMITED_DAYS),
     'LIMITED_UNTIL': max(LIMITED_DAYS),
@@ -786,6 +787,7 @@ def footer():
       <p class="ft-name">{{t:common-1}}</p>
       <address>{{t:common-2}}</address>
       <p class="ft-tel"><a href="{{TEL_LINK}}">%s{{TEL}}</a></p>
+      <p class="ft-chat"><a href="{{CHAT_URL}}">%s公式アプリのチャットでも、お問い合わせできます</a></p>
     </div>
     <div class="ft-hours">
       <h2>OPEN</h2>
@@ -810,7 +812,7 @@ def footer():
     <a href="privacy.html">個人情報の扱い</a>
     <small>&copy; %d 炭焼ハンバーグ バグる</small>
   </div>
-</footer>''' % (icon('phone'), links, group, icon('ig'), year)
+</footer>''' % (icon('phone'), icon('chat'), links, group, icon('ig'), year)   # chat：公式アプリのチャット（2026-11-30）
 
 
 def bottom_bar():
